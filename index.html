@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Fire Guild Application</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #070c18;
+            --surface: rgba(12, 18, 38, 0.92);
+            --surface-strong: rgba(10, 16, 35, 0.98);
+            --text: #f8fafc;
+            --muted: #a5b4fc;
+            --accent: #ff7b00;
+            --accent-2: #38bdf8;
+            --border: rgba(148, 163, 184, 0.16);
+            --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Inter', system-ui, sans-serif;
+            color: var(--text);
+            background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.12), transparent 18%),
+                        radial-gradient(circle at bottom right, rgba(251, 113, 133, 0.16), transparent 20%),
+                        linear-gradient(135deg, #02040a 0%, #070c18 45%, #0a1225 100%);
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.35;
+            pointer-events: none;
+        }
+        .container {
+            width: min(1120px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 36px 0 60px;
+        }
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 38px 42px;
+            border-radius: 28px;
+            background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.16), transparent 35%),
+                        radial-gradient(circle at left center, rgba(251, 146, 60, 0.12), transparent 28%),
+                        linear-gradient(180deg, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.85));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: var(--shadow);
+            margin-bottom: 34px;
+        }
+        .hero::after {
+            content: 'FREE FIRE';
+            position: absolute;
+            right: -10px;
+            top: 16px;
+            font-size: 76px;
+            font-weight: 800;
+            letter-spacing: 0.3em;
+            color: rgba(255, 255, 255, 0.06);
+            transform: rotate(12deg);
+            pointer-events: none;
+        }
+        .hero .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 18px;
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            color: #d1d5db;
+            font-size: 0.9rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .hero .badge span {
+            display: inline-flex;
+            width: 12px;
+            height: 12px;
+            border-radius: 999px;
+            background: radial-gradient(circle, #fb7185 0%, #f97316 100%);
+            box-shadow: 0 0 10px rgba(251, 113, 133, 0.45);
+        }
+        .hero h1 {
+            margin: 0;
+            font-size: clamp(2.4rem, 4vw, 4rem);
+            letter-spacing: -0.04em;
+            line-height: 1.03;
+            color: #f8fafc;
+        }
+        .hero p {
+            margin: 18px 0 0;
+            max-width: 760px;
+            line-height: 1.8;
+            color: #cbd5e1;
+        }
+        .hero .benefits {
+            margin-top: 26px;
+            display: grid;
+            gap: 12px;
+            color: #94a3b8;
+        }
+        .hero .benefits strong {
+            color: #f8fafc;
+        }
+        .form-card {
+            position: relative;
+            padding: 36px;
+            border-radius: 28px;
+            background: linear-gradient(180deg, rgba(8, 14, 34, 0.98), rgba(15, 23, 42, 0.96));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: var(--shadow);
+        }
+        .form-card::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(251, 113, 133, 0.22));
+            filter: blur(20px);
+            opacity: 0.55;
+            z-index: 0;
+        }
+        .form-card > * {
+            position: relative;
+            z-index: 1;
+        }
+        .form-card h2 {
+            margin-top: 0;
+            margin-bottom: 6px;
+            color: #f8fafc;
+            font-size: 2rem;
+        }
+        .form-card p.lead {
+            margin: 0 0 24px;
+            color: #94a3b8;
+            line-height: 1.75;
+        }
+        .field-group {
+            margin-bottom: 20px;
+        }
+        .field-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: #e2e8f0;
+            font-weight: 600;
+        }
+        .field-group input,
+        .field-group select,
+        .field-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 16px;
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            background: rgba(10, 18, 37, 0.98);
+            color: var(--text);
+            font-size: 0.98rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+            outline: none;
+            box-shadow: inset 0 1px 1px rgba(255,255,255,0.03);
+        }
+        .field-group input::placeholder,
+        .field-group textarea::placeholder {
+            color: #64748b;
+        }
+        .field-group input:focus,
+        .field-group select:focus,
+        .field-group textarea:focus {
+            border-color: rgba(56, 189, 248, 0.75);
+            box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.12);
+            transform: translateY(-1px);
+        }
+        .field-group textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+        .grid {
+            display: grid;
+            gap: 20px;
+        }
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        }
+        .submit-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #f97316, #facc15 95%);
+            color: #0f172a;
+            padding: 16px 28px;
+            border: none;
+            border-radius: 16px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 20px 40px rgba(249, 115, 22, 0.2);
+        }
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 24px 48px rgba(249, 115, 22, 0.28);
+        }
+        .note {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin-top: 18px;
+        }
+        @media (max-width: 640px) {
+            .hero {
+                padding: 28px 20px;
+            }
+            .form-card {
+                padding: 28px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <section class="hero">
+            <div class="badge"><span></span> Free Fire Recruitment</div>
+            <h1>Join the Guild and Rise to the Top</h1>
+            <p>Welcome to the official Sector 99 recruitment page. This guild is built for players who want fast-paced action, strong teamwork, and a polished squad experience.</p>
+            <div class="benefits">
+                <p><strong>Guild perks:</strong> daily training drills, elite match strategy, gun mastery coaching, and a respectful crew that wins together.</p>
+                <p><strong>Our promise:</strong> your skills improve, your voice is heard, and your squad stays sharp every match.</p>
+            </div>
+        </section>
+
+        <section class="form-card">
+            <h2>Application Form</h2>
+            <p class="lead">Fill in your details below and tell us how you can contribute to the guild. Keep it real and respectful.</p>
+            <form id="guild-form" action="https://formspree.io/f/xkoadbbz" method="POST">
+                <input type="hidden" name="_subject" value="New Free Fire Guild Application">
+                <div data-fs-success class="success-message" style="display:none;margin-bottom:20px;padding:16px;border-radius:14px;background:rgba(52,211,153,0.16);color:#bbf7d0;border:1px solid rgba(52,211,153,0.3);">Your application was sent successfully! We will review it soon and contact you.</div>
+                <div data-fs-error class="error-message" style="display:none;margin-bottom:20px;padding:16px;border-radius:14px;background:rgba(248,113,113,0.16);color:#fecaca;border:1px solid rgba(248,113,113,0.3);"></div>
+                <div class="grid grid-2">
+                    <div class="field-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="field-group">
+                        <label for="contactNumber">Contact Number</label>
+                        <input type="tel" id="contactNumber" name="contactNumber" placeholder="e.g. +1234567890" required>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                </div>
+
+                <div class="grid grid-2">
+                    <div class="field-group">
+                        <label for="gameName">Game Name</label>
+                        <input type="text" id="gameName" name="gameName" placeholder="Enter your Free Fire in-game name" required>
+                    </div>
+                    <div class="field-group">
+                        <label for="uid">UID</label>
+                        <input type="text" id="uid" name="uid" placeholder="Enter your Free Fire UID" required>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label for="experience">Game Experience</label>
+                    <textarea id="experience" name="experience" placeholder="Describe your Free Fire experience, rank, and play history" required></textarea>
+                </div>
+
+                <div class="grid grid-2">
+                    <div class="field-group">
+                        <label for="skills">Game Skills and Mastery</label>
+                        <select id="skills" name="skills" required>
+                            <option value="">Select your strongest area</option>
+                            <option value="strategist">Strategist / Captain</option>
+                            <option value="sniper">Sniper</option>
+                            <option value="rusher">Rusher</option>
+                            <option value="support">Support / Medic</option>
+                            <option value="allrounder">All-Rounder</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label for="gunSpecialty">Gun Specialty</label>
+                        <select id="gunSpecialty" name="gunSpecialty" required>
+                            <option value="">Choose your best weapon type</option>
+                            <option value="assault">Assault Rifles</option>
+                            <option value="sniper">Sniper Rifles</option>
+                            <option value="smg">SMGs</option>
+                            <option value="shotgun">Shotguns</option>
+                            <option value="pistol">Pistols / Sidearms</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label for="benefit">How You Will Benefit the Guild</label>
+                    <textarea id="benefit" name="benefit" placeholder="Explain respectfully how you will support and grow our guild" required></textarea>
+                </div>
+
+                <div class="field-group">
+                    <label for="goals">Your Guild Goals</label>
+                    <textarea id="goals" name="goals" placeholder="Share your goals for joining the guild" required></textarea>
+                </div>
+
+                <button type="submit" class="submit-button" data-fs-submit-btn>Submit Application</button>
+                <p class="note">We review every application carefully. Please answer honestly and respectfully for the best chance to join.</p>
+                <p> For more information You can contact
+                                                        Whatsapp:9701638879<br>
+                                                    Facebook:Vashkar Luitel</p>
+
+
+            </form>
+        </section>
+    </div>
+    <script>
+        window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+        formspree('initForm', { formElement: '#guild-form', formId: 'xkoadbbz' });
+    </script>
+    <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+</body>
+</html>
